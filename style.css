@@ -1,0 +1,710 @@
+/* ============================================================
+   STYLE.CSS - Modern Dark Portfolio
+   A complete stylesheet using CSS custom properties, Flexbox,
+   Grid, media queries, and smooth animations.
+   ============================================================ */
+
+/* ----- 1. CSS CUSTOM PROPERTIES (VARIABLES) ----- */
+/* These allow us to define colors and values once, then reuse them throughout the stylesheet.
+   If we want to change the color scheme, we only need to edit these variables. */
+:root {
+  /* Background colors: dark theme with layered depths */
+  --bg-dark: #0f0f0f;          /* Main page background */
+  --bg-card: #1a1a1a;          /* Card/section backgrounds */
+  --bg-elevated: #242424;      /* Slightly lighter background for forms, elevated elements */
+  
+  /* Text colors */
+  --text-primary: #f0f0f0;     /* Main text (headings, important content) */
+  --text-secondary: #b0b0b0;   /* Secondary text (descriptions, less important) */
+  
+  /* Accent colors: teal (primary) and orange (secondary) */
+  --accent-teal: #2dd4bf;             /* Main accent for buttons, links, highlights */
+  --accent-teal-hover: #5ee7d5;       /* Lighter teal for hover effects */
+  --accent-orange: #f97316;           /* Secondary accent (used sparingly for contrast) */
+  --accent-orange-hover: #fb923c;     /* Lighter orange for hover */
+  
+  /* Borders and shadows */
+  --border-light: rgba(255, 255, 255, 0.08);  /* Subtle border for cards */
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.3); /* Small shadow */
+  --shadow-md: 0 10px 25px rgba(0, 0, 0, 0.5); /* Medium shadow */
+  
+  /* Border radius values for rounded corners */
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  
+  /* Transition speed for smooth hover effects */
+  --transition: 0.25s ease-in-out;
+  
+  /* Maximum width for the container class */
+  --container-max: 1200px;
+  
+  /* Font family: Inter (Google Font) with system fallbacks */
+  --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ----- 2. GLOBAL RESET & BOX-SIZING ----- */
+/* The universal selector (*) applies box-sizing: border-box to ALL elements.
+   This means padding and borders are included in an element's total width/height,
+   making layouts much easier to predict. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ----- 3. SMOOTH SCROLLING BEHAVIOR ----- */
+/* Enables smooth animated scrolling when clicking navigation links */
+html {
+  scroll-behavior: smooth;
+  /* scroll-padding-top offsets the sticky navbar height so section headings
+     don't get hidden behind the navigation bar when scrolled to */
+  scroll-padding-top: 80px;
+}
+
+/* ----- 4. BODY STYLES ----- */
+body {
+  font-family: var(--font-main);       /* Uses our custom font variable */
+  background-color: var(--bg-dark);    /* Dark background from variable */
+  color: var(--text-primary);          /* Light text from variable */
+  line-height: 1.6;                    /* Comfortable line spacing for readability */
+  -webkit-font-smoothing: antialiased; /* Makes text look smoother on macOS */
+}
+
+/* Base image styling */
+img {
+  max-width: 100%;  /* Images won't overflow their containers */
+  display: block;   /* Removes unwanted bottom space */
+}
+
+/* Remove default underline from all links */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Remove default bullet points from lists */
+ul {
+  list-style: none;
+}
+
+/* ----- 5. CONTAINER CLASS ----- */
+/* Centers content and sets a maximum width. Used throughout the page
+   to keep content neatly aligned and prevent it from stretching too wide. */
+.container {
+  width: 90%;                        /* Takes 90% of viewport width */
+  max-width: var(--container-max);   /* But never exceeds 1200px */
+  margin: 0 auto;                    /* Centers the container horizontally */
+}
+
+/* ----- 6. SECTION SPACING ----- */
+/* Consistent vertical padding for all major sections */
+.section {
+  padding: 5rem 0;  /* 80px top and bottom (5rem × 16px = 80px) */
+}
+
+/* Section title styling with decorative underline */
+.section-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 2.5rem;
+  position: relative;        /* Needed for the ::after pseudo-element positioning */
+  display: inline-block;     /* Makes the underline only as wide as the text */
+  letter-spacing: -0.5px;    /* Slightly tighter letter spacing for modern look */
+}
+
+/* The teal underline beneath each section title */
+.section-title::after {
+  content: '';                     /* Required for pseudo-elements */
+  position: absolute;
+  left: 0;
+  bottom: -8px;                    /* Positions underline 8px below text */
+  width: 60%;                      /* Underline is 60% of title width */
+  height: 3px;
+  background: var(--accent-teal);
+  border-radius: 4px;              /* Rounded ends on the underline */
+}
+
+/* ----- 7. BUTTON STYLES ----- */
+/* Base button class */
+.btn {
+  display: inline-flex;          /* Flexbox to align icon and text side by side */
+  align-items: center;           /* Vertically centers content */
+  gap: 0.5rem;                   /* Space between text and icon */
+  padding: 0.85rem 2rem;
+  font-weight: 600;
+  border-radius: 40px;           /* Pill-shaped (fully rounded) button */
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  letter-spacing: 0.3px;
+}
+
+/* Primary button: teal background with dark text */
+.btn-primary {
+  background: var(--accent-teal);
+  color: #0f0f0f;
+  box-shadow: 0 4px 14px rgba(45, 212, 191, 0.25);  /* Teal glow effect */
+}
+
+/* Hover effect: lighter teal, lifts up slightly, stronger glow */
+.btn-primary:hover {
+  background: var(--accent-teal-hover);
+  transform: translateY(-2px);                          /* Lifts button 2px up */
+  box-shadow: 0 8px 20px rgba(45, 212, 191, 0.4);     /* Brighter glow */
+}
+
+/* ----- 8. STICKY NAVIGATION BAR ----- */
+.navbar {
+  position: sticky;              /* Sticks to top of viewport when scrolling */
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(15, 15, 15, 0.8);  /* Semi-transparent dark background */
+  backdrop-filter: blur(12px);         /* Frosted glass blur effect (modern browsers) */
+  -webkit-backdrop-filter: blur(12px); /* Safari support */
+  border-bottom: 1px solid var(--border-light);
+  z-index: 1000;                 /* Ensures navbar stays above all other content */
+  transition: background 0.3s;
+}
+
+/* Flexbox layout for nav items: logo on left, links on right */
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;  /* Pushes logo and links to opposite ends */
+  height: 75px;
+}
+
+/* Logo styling */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+}
+
+.logo-icon {
+  color: var(--accent-teal);    /* Teal colored code icon */
+  font-size: 1.8rem;
+}
+
+/* Navigation links container (desktop: horizontal row) */
+.nav-links {
+  display: flex;               /* Flexbox for horizontal layout */
+  gap: 2.2rem;                 /* Space between each link */
+  font-weight: 500;
+}
+
+/* Individual nav link styling with hover underline animation */
+.nav-links a {
+  color: var(--text-secondary);
+  position: relative;
+  padding-bottom: 6px;
+  transition: color var(--transition);
+}
+
+/* Animated underline effect for nav links */
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;                    /* Starts invisible (0 width) */
+  height: 2px;
+  background: var(--accent-teal);
+  transition: width var(--transition);  /* Animates width on hover */
+}
+
+/* On hover: text becomes white, underline expands to full width */
+.nav-links a:hover {
+  color: var(--text-primary);
+}
+
+.nav-links a:hover::after {
+  width: 100%;                 /* Expands underline from 0 to 100% */
+}
+
+/* Mobile toggle button: hidden on desktop, shown on mobile via media query */
+.mobile-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+/* ----- 9. HERO SECTION ----- */
+.hero {
+  position: relative;
+  min-height: 90vh;            /* Takes up 90% of viewport height */
+  display: flex;
+  align-items: center;         /* Vertically centers content */
+  overflow: hidden;            /* Hides decorative shape overflow */
+  background: radial-gradient(circle at 20% 30%, #1e293b, #0f0f0f 80%);  /* Radial gradient for depth */
+}
+
+/* Hero text content */
+.hero-content {
+  position: relative;
+  z-index: 2;                  /* Ensures text appears above decorative shape */
+  max-width: 700px;
+  padding: 2rem 0;
+}
+
+.hero-greeting {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--accent-teal);
+  letter-spacing: 1px;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+/* Large gradient text for the name */
+.hero-title {
+  font-size: clamp(3rem, 8vw, 4.8rem);  /* Responsive font size: min 3rem, preferred 8vw, max 4.8rem */
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  /* Gradient text effect: white to light cyan */
+  background: linear-gradient(to right, #ffffff, #a5f3fc);
+  -webkit-background-clip: text;   /* Clips background to text shape (WebKit) */
+  -webkit-text-fill-color: transparent;  /* Makes text transparent to show gradient */
+  background-clip: text;           /* Standard property */
+}
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  margin-bottom: 2.2rem;
+  max-width: 550px;
+}
+
+/* Decorative shape on the right side of hero */
+.hero-visual {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 45%;
+  height: 100%;
+  z-index: 1;                  /* Behind text but visible */
+}
+
+.hero-shape {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(45, 212, 191, 0.08), rgba(249, 115, 22, 0.05));
+  clip-path: polygon(25% 0%, 100% 0%, 100% 100%, 0% 100%);  /* Diagonal crop shape */
+}
+
+/* ----- 10. ABOUT SECTION ----- */
+.about {
+  background: var(--bg-dark);
+}
+
+/* Two-column grid: image column and text column */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;  /* Image takes 1 part, text takes 1.5 parts */
+  gap: 3rem;
+  align-items: center;
+}
+
+.about-image {
+  display: flex;
+  justify-content: center;
+}
+
+/* Circular placeholder for profile image */
+.image-placeholder {
+  width: 260px;
+  height: 260px;
+  background: var(--bg-elevated);
+  border-radius: 50%;                /* Makes it perfectly circular */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--border-light);
+  color: var(--accent-teal);
+  font-size: 4rem;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.3s;       /* Subtle scale animation on hover */
+}
+
+.image-placeholder span {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  margin-top: 0.5rem;
+  font-weight: 500;
+}
+
+.image-placeholder:hover {
+  transform: scale(1.02);           /* Slightly enlarges on hover */
+}
+
+.about-text p {
+  margin-bottom: 1.2rem;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+}
+
+.about-details {
+  display: flex;
+  flex-wrap: wrap;              /* Wraps to next line on small screens */
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  color: var(--accent-teal);
+  font-weight: 500;
+}
+
+.about-details i {
+  margin-right: 0.4rem;
+}
+
+/* ----- 11. SKILLS SECTION ----- */
+.skills {
+  background: var(--bg-card);
+}
+
+/* Auto-fit grid: creates responsive columns without media queries.
+   Each card is at least 160px wide, and the grid auto-fills the row. */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+/* Individual skill card */
+.skill-card {
+  background: var(--bg-elevated);
+  padding: 2rem 1rem;
+  border-radius: var(--radius-md);
+  text-align: center;
+  transition: transform var(--transition), box-shadow var(--transition);
+  border: 1px solid var(--border-light);
+}
+
+.skill-card i {
+  font-size: 2.5rem;
+  color: var(--accent-teal);
+  margin-bottom: 1rem;
+  transition: color 0.2s;
+}
+
+.skill-card h3 {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.skill-card p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+/* Hover effect: card lifts up with shadow and teal border */
+.skill-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.5);
+  border-color: var(--accent-teal);
+}
+
+/* ----- 12. PROJECTS SECTION ----- */
+.projects {
+  background: var(--bg-dark);
+}
+
+/* Responsive grid for project cards */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+/* Project card with flexbox column layout */
+.project-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  overflow: hidden;               /* Ensures image corners match card border-radius */
+  border: 1px solid var(--border-light);
+  transition: transform 0.3s, box-shadow 0.3s;
+  display: flex;
+  flex-direction: column;         /* Stacks image on top, info below */
+}
+
+/* Hover: card lifts and gains teal border tint */
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(45, 212, 191, 0.3);
+}
+
+/* Project image placeholder */
+.project-img {
+  height: 180px;
+  background: linear-gradient(145deg, #1e293b, #0f172a);  /* Subtle gradient */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  color: var(--accent-teal);
+}
+
+/* Project info section grows to fill remaining space */
+.project-info {
+  padding: 1.5rem;
+  flex: 1;                       /* Takes up remaining vertical space */
+  display: flex;
+  flex-direction: column;
+}
+
+.project-info h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.7rem;
+}
+
+.project-info p {
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+  flex: 1;                       /* Pushes link to bottom of card */
+}
+
+/* Project link with animated arrow */
+.project-link {
+  font-weight: 600;
+  color: var(--accent-teal);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: gap 0.2s;          /* Arrow moves right on hover */
+}
+
+.project-link:hover {
+  gap: 0.7rem;                   /* Increases space, arrow appears to move */
+  color: var(--accent-teal-hover);
+}
+
+/* ----- 13. CONTACT SECTION ----- */
+.contact {
+  background: var(--bg-card);
+}
+
+/* Two-column grid for form and contact info */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+/* Contact form styling */
+.contact-form {
+  background: var(--bg-elevated);
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+/* Form input and textarea base styles */
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  background: var(--bg-dark);
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  color: var(--text-primary);
+  font-family: var(--font-main);
+  transition: border 0.2s;
+}
+
+/* Focus state: teal border with subtle outer glow */
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--accent-teal);
+  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.2);  /* Glow ring */
+}
+
+/* Contact info column */
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+  padding: 1.5rem 0;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+}
+
+.info-item i {
+  font-size: 1.4rem;
+  color: var(--accent-teal);
+  width: 28px;                   /* Fixed width for icon alignment */
+  text-align: center;
+}
+
+/* ----- 14. FOOTER ----- */
+.footer {
+  background: #0a0a0a;           /* Slightly darker than main bg */
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--border-light);
+}
+
+/* Flexbox column layout: social links on top, copyright below */
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Social media icons in a row */
+.social-links {
+  display: flex;
+  gap: 1.8rem;
+  font-size: 1.6rem;
+}
+
+/* Social icon hover: teal color and lifts up */
+.social-links a {
+  color: var(--text-secondary);
+  transition: color 0.2s, transform 0.2s;
+}
+
+.social-links a:hover {
+  color: var(--accent-teal);
+  transform: translateY(-3px);
+}
+
+.copyright {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.copyright i {
+  color: var(--accent-orange);   /* Orange heart icon */
+}
+
+/* ============================================================
+   15. RESPONSIVE MEDIA QUERIES
+   These adjust the layout for different screen sizes.
+   ============================================================ */
+
+/* ----- Tablet and smaller screens (max-width: 900px) ----- */
+@media (max-width: 900px) {
+  /* Stack about section vertically instead of side-by-side */
+  .about-grid {
+    grid-template-columns: 1fr;     /* Single column */
+    text-align: center;
+  }
+  
+  .about-image {
+    order: -1;                      /* Moves image above text */
+  }
+  
+  .about-details {
+    justify-content: center;
+  }
+  
+  /* Stack contact form and info vertically */
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ----- Mobile screens (max-width: 768px) ----- */
+@media (max-width: 768px) {
+  /* Transform navigation links into a mobile menu */
+  .nav-links {
+    position: fixed;
+    top: 75px;                       /* Below navbar */
+    left: 0;
+    width: 100%;
+    background: rgba(15, 15, 15, 0.95);
+    backdrop-filter: blur(15px);
+    flex-direction: column;          /* Stack links vertically */
+    align-items: center;
+    gap: 2rem;
+    padding: 2.5rem 0;
+    transform: translateY(-150%);    /* Hidden off-screen by default */
+    transition: transform 0.35s ease;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  /* When 'active' class is added, menu slides down */
+  .nav-links.active {
+    transform: translateY(0);
+  }
+
+  /* Show hamburger button on mobile */
+  .mobile-toggle {
+    display: block;
+  }
+
+  /* Center hero text on mobile */
+  .hero {
+    text-align: center;
+  }
+  .hero-content {
+    max-width: 100%;
+  }
+  .hero-subtitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  /* Slightly smaller section titles */
+  .section-title {
+    font-size: 1.9rem;
+  }
+}
+
+/* ----- Small mobile screens (max-width: 480px) ----- */
+@media (max-width: 480px) {
+  .container {
+    width: 92%;                      /* Slightly more edge padding */
+  }
+  
+  /* Skills: 2 columns instead of auto-fit */
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  /* Projects: single column */
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  /* Smaller buttons on tiny screens */
+  .btn {
+    padding: 0.75rem 1.6rem;
+  }
+}

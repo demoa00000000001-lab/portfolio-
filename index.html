@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport meta tag ensures proper rendering on mobile devices -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Alex Rivera • Web Developer</title>
+  
+  <!-- Google Fonts: Inter - a modern, readable sans-serif font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome 6: provides icon library (used for skills, social media, etc.) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  
+  <!-- Link to external CSS stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <title>Sanskar Singh | Portfolio</title>
+</head>
+<body>
+  <!-- ==================== HEADER SECTION ==================== -->
+  <!-- Semantic <header> tag contains the navigation bar -->
+  <header>
+    <!-- <nav> is a semantic HTML5 element for navigation links -->
+    <nav class="navbar" id="navbar">
+      <!-- Container class centers content and sets max-width -->
+      <div class="container nav-container">
+        
+        <!-- Logo with link to hero section (smooth scroll) -->
+        <a href="#hero" class="logo" aria-label="Alex Rivera home">
+          <!-- Font Awesome code icon -->
+          <span class="logo-icon"><i class="fas fa-code"></i></span>
+          <span>Alex Rivera</span>
+        </a>
+        
+        <!-- Unordered list for navigation links -->
+        <ul class="nav-links">
+          <!-- Each link uses href="#id" for smooth scrolling to sections -->
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        
+        <!-- Mobile hamburger menu button (hidden on desktop, shown on mobile) -->
+        <button class="mobile-toggle" aria-label="Toggle navigation" id="mobile-toggle">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <!-- Semantic <main> tag wraps the primary content of the page -->
+  <main>
+    
+    <!-- ==================== HERO SECTION ==================== -->
+    <!-- Hero section: the first thing visitors see -->
+    <section id="hero" class="hero">
+      <div class="container hero-content">
+        <!-- Small greeting text above the main heading -->
+        <span class="hero-greeting">Hello, I'm</span>
+        <!-- Main heading with the developer's name -->
+        <h1 class="hero-title">Sanskar Singh</h1>
+        <!-- Subtitle describing what the developer does -->
+        <p class="hero-subtitle">Full‑stack developer crafting clean, accessible digital experiences with modern web technologies.</p>
+        <!-- Call-to-action button linking to projects section -->
+        <a href="#projects" class="btn btn-primary cta-btn">
+          View my work <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+      <!-- Decorative visual element (purely for design, hidden from screen readers) -->
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-shape"></div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT SECTION ==================== -->
+    <!-- About Me section with image placeholder and bio text -->
+    <section id="about" class="about section">
+      <div class="container">
+        <!-- Section heading -->
+        <h2 class="section-title">About Me</h2>
+        <!-- Grid layout: image on left, text on right -->
+        <div class="about-grid">
+          <!-- Profile image container -->
+          <div class="about-image">
+            <!-- Placeholder for profile photo (using Font Awesome user icon) -->
+            <div class="image-placeholder">
+              <i class="fas fa-user-circle"></i>
+              <span>Sanskar Singh</span>
+            </div>
+          </div>
+          <!-- Bio text content -->
+          <div class="about-text">
+            <p>I'm a web developer based in Barcelona with over 6 years of experience building performant, accessible websites and applications. I focus on writing semantic HTML, scalable CSS, and robust JavaScript.</p>
+            <p>When I'm not coding, you'll find me experimenting with design systems, contributing to open-source projects, or exploring the Pyrenees. I believe great interfaces start with empathy and end with pixel-perfect execution.</p>
+            <!-- Additional details with icons -->
+            <div class="about-details">
+              <div><i class="fas fa-map-marker-alt"></i> Barcelona, ES</div>
+              <div><i class="fas fa-briefcase"></i> Freelance & Remote</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SKILLS SECTION ==================== -->
+    <!-- Skills section displaying 6 skills using Font Awesome icons -->
+    <section id="skills" class="skills section">
+      <div class="container">
+        <h2 class="section-title">Skills & Tools</h2>
+        <!-- CSS Grid container for skill cards (auto-fits columns) -->
+        <div class="skills-grid">
+          <!-- Each skill card has an icon, title, and description -->
+          <div class="skill-card">
+            <i class="fab fa-html5"></i>        <!-- HTML5 brand icon -->
+            <h3>HTML5</h3>
+            <p>Semantic, accessible markup</p>
+          </div>
+          <div class="skill-card">
+            <i class="fab fa-css3-alt"></i>    <!-- CSS3 brand icon -->
+            <h3>CSS3</h3>
+            <p>Grid, Flexbox, animations</p>
+          </div>
+          <div class="skill-card">
+            <i class="fab fa-js"></i>          <!-- JavaScript brand icon -->
+            <h3>JavaScript</h3>
+            <p>ES6+, async, DOM manipulation</p>
+          </div>
+          <div class="skill-card">
+            <i class="fab fa-react"></i>       <!-- React brand icon -->
+            <h3>React</h3>
+            <p>Hooks, Context, Next.js</p>
+          </div>
+          <div class="skill-card">
+            <i class="fab fa-node"></i>        <!-- Node.js brand icon -->
+            <h3>Node.js</h3>
+            <p>Express, REST APIs</p>
+          </div>
+          <div class="skill-card">
+            <i class="fas fa-database"></i>    <!-- Database icon -->
+            <h3>Databases</h3>
+            <p>MongoDB, PostgreSQL</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROJECTS SECTION ==================== -->
+    <!-- Projects section with 3 project cards -->
+    <section id="projects" class="projects section">
+      <div class="container">
+        <h2 class="section-title">Selected Projects</h2>
+        <!-- Grid container for project cards -->
+        <div class="projects-grid">
+          <!-- Project Card 1: Each card uses <article> semantic tag -->
+          <article class="project-card">
+            <!-- Project image placeholder (uses icon instead of actual image) -->
+            <div class="project-img">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <!-- Project information container -->
+            <div class="project-info">
+              <h3>Fintech Dashboard</h3>
+              <p>Real‑time analytics interface with dynamic charts and responsive data tables.</p>
+              <!-- Project link with arrow icon -->
+              <a href="#" class="project-link">Case study <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </article>
+          
+          <!-- Project Card 2 -->
+          <article class="project-card">
+            <div class="project-img">
+              <i class="fas fa-store"></i>
+            </div>
+            <div class="project-info">
+              <h3>E‑commerce Redesign</h3>
+              <p>Complete UI overhaul improving conversion by 24% with a mobile‑first approach.</p>
+              <a href="#" class="project-link">Live demo <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </article>
+          
+          <!-- Project Card 3 -->
+          <article class="project-card">
+            <div class="project-img">
+              <i class="fas fa-cloud-sun"></i>
+            </div>
+            <div class="project-info">
+              <h3>Weather PWA</h3>
+              <p>Progressive web app with offline support, geolocation, and smooth animations.</p>
+              <a href="#" class="project-link">View code <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <!-- Contact section with form and contact info -->
+    <section id="contact" class="contact section">
+      <div class="container">
+        <h2 class="section-title">Get In Touch</h2>
+        <!-- Two-column grid: form on left, contact info on right -->
+        <div class="contact-grid">
+          <!-- Contact form (uses semantic <form> element) -->
+          <form class="contact-form" action="#" method="post">
+            <!-- Form group: Name input -->
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" placeholder="Your name" required>
+            </div>
+            <!-- Form group: Email input -->
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            </div>
+            <!-- Form group: Message textarea -->
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+            </div>
+            <!-- Submit button with icon -->
+            <button type="submit" class="btn btn-primary">Send message <i class="fas fa-paper-plane"></i></button>
+          </form>
+          
+          <!-- Contact information display -->
+          <div class="contact-info">
+            <!-- Each info item has icon and text -->
+            <div class="info-item">
+              <i class="fas fa-envelope"></i>
+              <span>alex.rivera@devportfolio.io</span>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-phone-alt"></i>
+              <span>+34 600 123 456</span>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-map-pin"></i>
+              <span>Barcelona, Spain</span>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-calendar-check"></i>
+              <span>Available for freelance</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER SECTION ==================== -->
+  <!-- Semantic <footer> tag for the bottom of the page -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <!-- Social media links with Font Awesome brand icons -->
+      <div class="social-links">
+        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="CodePen"><i class="fab fa-codepen"></i></a>
+      </div>
+      <!-- Copyright text with heart icon -->
+      <p class="copyright">&copy; 2026 Sanskar Singh. Crafted with <i class="fas fa-heart"></i> and semantic HTML.</p>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT FOR MOBILE MENU ==================== -->
+  <!-- Small inline script (avoids needing a separate JS file) -->
+  <script>
+    // Get references to the toggle button and navigation links container
+    const toggleBtn = document.getElementById('mobile-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    
+    // Check if elements exist before adding event listener
+    if (toggleBtn && navLinks) {
+      // When hamburger button is clicked...
+      toggleBtn.addEventListener('click', () => {
+        // Toggle the 'active' class to show/hide mobile menu
+        navLinks.classList.toggle('active');
+        // Switch between hamburger icon and X icon
+        const icon = toggleBtn.querySelector('i');
+        if (icon) {
+          icon.classList.toggle('fa-bars');   // Hamburger icon
+          icon.classList.toggle('fa-times');  // X (close) icon
+        }
+      });
+      
+      // Close mobile menu when a navigation link is clicked
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          navLinks.classList.remove('active');  // Hide menu
+          const icon = toggleBtn.querySelector('i');
+          if (icon) {
+            icon.classList.add('fa-bars');      // Reset to hamburger icon
+            icon.classList.remove('fa-times');
+          }
+        });
+      });
+    }
+  </script>
+</body>
+</html>
